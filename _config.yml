@@ -11,6 +11,12 @@ repository_url: "https://github.com/awalkaday/collect-awalkaday-art"
 # Ethereum
 collection_size: 263
 contract: "0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1"
+# The artist's wallet, for donations. Checked on app.ens.domains on 18 December 2026.
+# Renew daqhris.eth before 19 July 2027: if the name lapses, someone else could take it.
+artist_ens: "daqhris.eth"
+artist_address: "0xb5ee030c71e76C3E03B2A8d425dBb9B395037C82"
+# Manifold's marketplace, where the listings live. Source: github.com/manifoldxyz/manifold-contract-addresses
+marketplace_contract: "0x3A3548e060Be10c2614d0a4Cb0c03CC9093fD799"
 
 # Manifold widgets (the only third-party code, loaded on photograph pages only).
 # Upgrade notes: docs/ROADMAP.md, step 2.

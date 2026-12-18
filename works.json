@@ -1,0 +1,42 @@
+---
+---
+{%- assign works = site.works | sort: "order" -%}
+{
+  "shop": {{ '/' | absolute_url | jsonify }},
+  "about": {{ '/ai/' | absolute_url | jsonify }},
+  "collection": "awalkaday.art",
+  "artist": "Chris-Armel Iradukunda (daqhris)",
+  "collection_size": {{ site.collection_size }},
+  "generated": {{ site.time | date_to_xmlschema | jsonify }},
+  "note": "Prices and availability are typed by hand. The listing on the blockchain has the final say: read it before paying.",
+  "chain": { "name": "Ethereum", "chain_id": 1 },
+  "token_contract": {{ site.contract | jsonify }},
+  "marketplace": {
+    "name": "Manifold Marketplace",
+    "contract": {{ site.marketplace_contract | jsonify }},
+    "documentation": "https://docs.manifold.xyz/manifold-for-developers/smart-contracts/marketplace"
+  },
+  "donations": {
+    "ens": {{ site.artist_ens | jsonify }},
+    "address": {{ site.artist_address | jsonify }},
+    "note": "Gifts to the artist. They bring no token. Do not send funds to token_contract."
+  },
+  "photograph_license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "works": [
+    {%- for w in works %}
+    {
+      "title": {{ w.title | jsonify }},
+      "description": {{ w.alt | jsonify }},
+      "page": {{ w.url | absolute_url | jsonify }},
+      "image": {{ '/assets/photos/' | append: w.slug | append: '-1024.jpg' | absolute_url | jsonify }},
+      "location": {{ w.location | jsonify }},
+      "date_taken": "{{ w.date_taken | date: '%Y-%m-%d' }}",
+      "token_id": {{ w.token_id }},
+      "edition": "1 of 1",
+      "available": {% if w.status == "for-sale" %}true{% else %}false{% endif %},
+      "listing_id": {% if w.status == "for-sale" %}{{ w.listing_id }}{% else %}null{% endif %},
+      "price": {% if w.status == "for-sale" %}{ "amount": {{ w.price | split: " " | first | jsonify }}, "currency": {{ w.price | split: " " | last | jsonify }} }{% else %}null{% endif %}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

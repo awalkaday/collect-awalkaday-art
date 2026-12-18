@@ -3,7 +3,7 @@
 {%- assign lang = page.lang | default: "en" -%}
 {%- assign home = site.data.home[lang] -%}
 {%- capture page_title -%}{% if page.title %}{{ page.title }} • Shop • awalkaday.art{% else %}{{ home.title }}{% endif %}{%- endcapture -%}
-{%- capture page_desc -%}{% if is_work %}{{ page.title }}, {{ page.location }}, {{ page.date_taken | date: "%-d %B %Y" }}. A photograph by Chris-Armel Iradukunda (daqhris), minted on the Ethereum blockchain.{% else %}{{ home.description }}{% endif %}{%- endcapture -%}
+{%- capture page_desc -%}{% if is_work %}{{ page.title }}, {{ page.location }}, {{ page.date_taken | date: "%-d %B %Y" }}. A photograph by Chris-Armel Iradukunda (daqhris), minted on the Ethereum blockchain.{% else %}{{ page.description | default: home.description }}{% endif %}{%- endcapture -%}
 {%- capture page_image -%}{% if is_work %}/assets/photos/{{ page.slug }}-1024.jpg{% else %}/assets/icons/awalkaday-logo-2x1.png{% endif %}{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="{{ lang }}"{% if is_work %} class="manifold-scheme-light"{% endif %}>

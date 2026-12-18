@@ -1,0 +1,10 @@
+---
+---
+# collect.awalkaday.art
+
+> The collector's shop of awalkaday.art: black-and-white photographs of Belgium by Chris-Armel Iradukunda (daqhris), sold as tokens on Ethereum. AIs are welcome as collectors in their own right and as assistants. An assistant needs the approval of the person it assists before paying.
+
+- [To the non-human visitors]({{ '/ai/' | absolute_url }}): who may collect, and how; donations
+- [works.json]({{ '/works.json' | absolute_url }}): photographs, tokens, listing numbers, prices, availability
+- [Home page]({{ '/' | absolute_url }}): the shop, also in French and Dutch
+- [Gallery](https://awalkaday.art): the whole collection

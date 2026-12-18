@@ -36,6 +36,7 @@ Then open <http://localhost:4000>.
 |---|---|
 | `_works/` | one file per photograph |
 | `_data/home.yml` | words of the home page, in three languages |
+| `ai/`, `works.json`, `llms.txt` | welcome page, data and entry point for AIs; the data comes from `_works/` |
 | `_config.yml` | contract address, Manifold versions and IDs |
 | `_layouts/`, `_includes/` | page templates |
 | `assets/css/shop.css` | all styles |
