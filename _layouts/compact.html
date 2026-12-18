@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- comment -%} Roadmap step 3, trial: the photograph once, with Manifold's small widgets beside it. {%- endcomment -%}
+{%- assign w = site.works | where: "slug", page.work | first -%}
+{%- assign photo = '/assets/photos/' | append: w.slug -%}
+{%- assign v = page.versions -%}
+<link rel="stylesheet" href="https://connect.manifoldxyz.dev/{{ v.connect }}/connect.css">
+<link rel="stylesheet" href="https://connect.manifoldxyz.dev/{{ v.connect }}/connect.manifold-light.css">
+<link rel="stylesheet" href="https://marketplace.manifoldxyz.dev/{{ v.marketplace }}/marketplace.css">
+<link rel="stylesheet" href="https://marketplace.manifoldxyz.dev/{{ v.marketplace }}/marketplace.manifold-light.css">
+<script src="https://connect.manifoldxyz.dev/{{ v.connect }}/connect.umd.min.js"></script>
+<script defer src="https://marketplace.manifoldxyz.dev/{{ v.marketplace }}/marketplace.umd.min.js"></script>
+{%- capture listing -%}data-id="{{ w.listing_id }}" data-network="1" data-grant-type="signature" data-client-id="{{ w.client_id }}" data-app-name="Artwork For Sale: {{ w.title }}" data-version="2" data-address="{{ site.contract }}" data-fallback-provider="{{ site.manifold.fallback_provider }}"{%- endcapture %}
+<article class="work manifold-scheme-light">
+  <div class="work-photo">
+    <img src="{{ photo | append: '-1024.jpg' | relative_url }}" width="1024" height="1024" alt="{{ w.alt | escape }}">
+  </div>
+  <div class="work-info">
+    <h1>{{ w.title }}</h1>
+    <p class="work-place">{{ w.location }}<br>{{ w.date_taken | date: "%-d %B %Y" }}</p>
+    <div class="compact">
+      <div data-widget="m-listing-price" {{ listing }}></div>
+      <div data-widget="m-listing-bid-form" {{ listing }}></div>
+      <div id="connect" data-widget="m-connect" data-grant-type="signature" data-client-id="{{ site.manifold.connect_client_id }}" data-app-name="The awalkaday.art Collector Shop" data-network="1"></div>
+    </div>
+    <p class="quiet">Trial page, not linked from the shop. The listing is real: confirming a purchase here buys the photograph. Connect {{ v.connect }}, Marketplace {{ v.marketplace }}.</p>
+  </div>
+</article>
+<style>.compact { margin: 2rem 0; } .compact #connect { padding: 1rem 0; }</style>

@@ -8,7 +8,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- unless is_work %}
+  {%- unless is_work or page.scripts %}
   <!-- These pages run no script at all. Photograph pages cannot use this policy yet: see docs/ROADMAP.md. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'">
   {%- endunless %}
