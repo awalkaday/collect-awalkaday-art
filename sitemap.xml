@@ -5,6 +5,7 @@
   {%- for l in site.data.home %}
   <url><loc>{{ l[1].url | absolute_url }}</loc></url>
   {%- endfor %}
+  <url><loc>{{ '/ai/' | absolute_url }}</loc></url>
   {%- for work in site.works %}
   <url><loc>{{ work.url | absolute_url }}</loc></url>
   {%- endfor %}

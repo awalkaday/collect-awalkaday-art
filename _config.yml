@@ -11,6 +11,8 @@ repository_url: "https://github.com/awalkaday/collect-awalkaday-art"
 # Ethereum
 collection_size: 263
 contract: "0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1"
+# Manifold's marketplace, where the listings live. Source: github.com/manifoldxyz/manifold-contract-addresses
+marketplace_contract: "0x3A3548e060Be10c2614d0a4Cb0c03CC9093fD799"
 
 # Manifold widgets (the only third-party code, loaded on photograph pages only).
 # Upgrade notes: docs/ROADMAP.md, step 2.

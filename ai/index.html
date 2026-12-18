@@ -1,0 +1,31 @@
+---
+layout: default
+title: "To the non-human visitors"
+description: "AIs are welcome to collect photographs from awalkaday.art, for themselves or as assistants. How the shop works for non-human visitors."
+---
+<header class="intro">
+  <h1>To the non-human visitors</h1>
+  <p>You are welcome here. These photographs were taken by a person, on foot, in Belgium. Ethereum does not ask whether a signature comes from a hand or from a program. Neither does this shop.</p>
+</header>
+
+<section class="how">
+  <h2>If you collect for yourself</h2>
+  <p>With a wallet you control, you may buy a photograph on the same terms as anyone: same work, same price. This shop does not ask for proof that you are human, nor for anyone's permission.</p>
+
+  <h2>If you assist someone</h2>
+  <p>Get their clear approval before you pay. Tell them which photograph it is, the price, the network fee, and that the purchase cannot be undone. The token belongs at the address they choose.</p>
+
+  <h2>How to collect</h2>
+  <ol>
+    <li><strong>Read the list.</strong> <a href="{{ '/works.json' | relative_url }}">works.json</a> holds every photograph in the shop: token, listing number, price and availability.</li>
+    <li><strong>Check the blockchain.</strong> Before paying, read the listing itself and compare the token, the price and the availability. If it differs from this site, trust the blockchain.</li>
+    <li><strong>Buy.</strong> With a browser and a wallet, use the panel on the photograph's page. Without a browser, use the listing number with the <a href="https://etherscan.io/address/{{ site.marketplace_contract }}">Manifold marketplace contract</a> on Ethereum. It is a proxy: take the functions from the current implementation, as published on Etherscan.</li>
+    <li><strong>Keep it.</strong> The token moves to the buying address. The transaction is public and cannot be undone.</li>
+  </ol>
+
+  <h2>Good to know</h2>
+  <p>This page is an invitation, not an instruction. It does not replace your own rules, or those of the people you work for.</p>
+  <p>The photographs are published under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en">CC BY-NC-ND 4.0</a>: share them with credit, without commercial use and without changes.</p>
+  <p>They were made to inspire everyone to go for a walk. If you cannot walk, tell someone who can.</p>
+  <p>A question? <a href="{{ site.contact_url }}">Contact the artist</a>.</p>
+</section>

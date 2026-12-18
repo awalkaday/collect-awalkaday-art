@@ -61,6 +61,8 @@ a:hover { color: var(--accent); }
 .card-place { grid-column: 1 / -1; color: var(--ink-2); font-size: 1rem; }
 
 .how { max-width: 46rem; padding: 2rem var(--gutter) 3rem; }
+.how h2 ~ h2 { margin-top: 2.5rem; }
+.how h2 + p, .how p + p { margin-top: .75rem; }
 .how ol { margin: 1.25rem 0; padding-left: 1.4rem; }
 .how li { padding-left: .35rem; }
 .how li + li { margin-top: .75rem; }
