@@ -22,9 +22,9 @@ curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A
 
 Then write a real security policy for photograph pages, starting from the list of hosts the widgets contact.
 
-## Step 3. One photograph, shown once
+## Step 3. One photograph, shown once (set aside)
 
-The full Manifold panel repeats the photograph and its facts. Smaller widgets exist (`m-listing-price`, `m-listing-bid-form`). Try them beside the photograph, in place of the full panel.
+Replacing the full Manifold panel with its small widgets was judged too risky for the benefit (December 2026). The small widgets could not be confirmed to work outside the live shop.
 
 ## Step 4. Connect the gallery and the shop (prepared)
 
