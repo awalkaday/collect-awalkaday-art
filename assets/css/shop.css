@@ -74,6 +74,7 @@ a:hover { color: var(--accent); }
 }
 .work-photo img { max-height: calc(100svh - var(--bar)); object-fit: contain; }
 .work-info { padding: 2rem var(--gutter) 2rem 1rem; }
+.back { margin-bottom: 1.25rem; color: var(--ink-2); font-size: 1rem; }
 .work-place { margin-top: .5rem; color: var(--ink-2); }
 .price { margin-top: 1.5rem; font-size: 1.6rem; }
 .actions { margin-top: .75rem; }
