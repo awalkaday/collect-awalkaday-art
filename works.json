@@ -16,6 +16,11 @@
     "contract": {{ site.marketplace_contract | jsonify }},
     "documentation": "https://docs.manifold.xyz/manifold-for-developers/smart-contracts/marketplace"
   },
+  "donations": {
+    "ens": {{ site.artist_ens | jsonify }},
+    "address": {{ site.artist_address | jsonify }},
+    "note": "Gifts to the artist. They bring no token. Do not send funds to token_contract."
+  },
   "photograph_license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
   "works": [
     {%- for w in works %}

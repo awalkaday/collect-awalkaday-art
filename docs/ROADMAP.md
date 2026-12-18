@@ -35,7 +35,7 @@ Replacing the full Manifold panel with its small widgets was judged too risky fo
 
 ## Settings to check in your accounts
 
-- **Creator name:** the Manifold panel shows `0xb5e...c82` instead of `daqhris.eth`. Setting the ENS primary name of that address may fix it.
+- **daqhris.eth:** renew it before 19 July 2027. Donations are addressed to this name, and someone else could take it if it lapses.
 - **Collection size:** the shop says 263 photographs; `images/fulls` in awalkaday-art holds 261 files.
 
 ## Maintenance
