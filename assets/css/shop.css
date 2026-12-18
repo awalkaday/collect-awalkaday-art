@@ -37,6 +37,7 @@ a:hover { color: var(--accent); }
 
 .intro { max-width: 46rem; padding: clamp(2rem, 6vw, 4rem) var(--gutter) 1rem; }
 .intro p { margin-top: 1rem; }
+.intro .languages { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0 0 1.5rem; color: var(--ink-2); font-size: 1rem; }
 .intro .sub { margin-top: .35rem; font-size: 1.35rem; color: var(--ink-2); }
 
 /* Photographs. The files carry their own white mount and shadow, so no frame is drawn here. */

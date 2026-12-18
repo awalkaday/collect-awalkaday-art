@@ -10,7 +10,13 @@ Static pages, built by GitHub Pages with [Jekyll](https://jekyllrb.com/). The ho
 2. Add two square images to `assets/photos/`: `NAME-1024.jpg` and `NAME-512.jpg`. The files in `images/fulls` and `images/thumbs` of [awalkaday-art](https://github.com/awalkaday/awalkaday-art) already have the right sizes.
 3. Copy a file in `_works/`, rename it `NAME.md` and edit its fields.
 
+`gallery_id` links the page to the same photograph on awalkaday.art. Link back by adding a `shop:` line in `_data/photos.yml` of awalkaday-art.
+
 The photograph appears on the home page, in the sitemap, and at `https://collect.awalkaday.art/NAME/`.
+
+## Change a text or a translation
+
+The home page exists in English, French and Dutch. All its words are in `_data/home.yml`. For a place name that is new to the shop, add its translation under `places`.
 
 ## After a sale, or a price change
 
@@ -29,6 +35,7 @@ Then open <http://localhost:4000>.
 | Path | Role |
 |---|---|
 | `_works/` | one file per photograph |
+| `_data/home.yml` | words of the home page, in three languages |
 | `_config.yml` | contract address, Manifold versions and IDs |
 | `_layouts/`, `_includes/` | page templates |
 | `assets/css/shop.css` | all styles |

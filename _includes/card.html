@@ -1,14 +1,18 @@
 {%- assign w = include.work -%}
+{%- assign lang = include.lang | default: "en" -%}
+{%- assign t = site.data.home[lang] -%}
+{%- assign alt_key = "alt_" | append: lang -%}
+{%- assign m = w.date_taken | date: "%-m" | minus: 1 -%}
 {%- assign src = '/assets/photos/' | append: w.slug %}
     <li>
       <a class="card" href="{{ w.url | relative_url }}">
         <img src="{{ src | append: '-512.jpg' | relative_url }}"
              srcset="{{ src | append: '-512.jpg' | relative_url }} 512w, {{ src | append: '-1024.jpg' | relative_url }} 1024w"
-             sizes="(max-width: 700px) 100vw, 33vw" width="512" height="512"{% if include.lazy %} loading="lazy"{% endif %} alt="{{ w.alt | escape }}">
+             sizes="(max-width: 700px) 100vw, 33vw" width="512" height="512"{% if include.lazy %} loading="lazy"{% endif %} alt="{{ w[alt_key] | default: w.alt | escape }}">
         <span class="card-text">
           <span class="card-title">{{ w.title }}</span>
-          <span class="card-price">{% if w.status == "sold" %}Collected{% else %}{{ w.price }}{% endif %}</span>
-          <span class="card-place">{{ w.location }}, {{ w.date_taken | date: "%-d %B %Y" }}</span>
+          <span class="card-price">{% if w.status == "sold" %}{{ t.sold }}{% else %}{{ w.price }}{% endif %}</span>
+          <span class="card-place">{{ t.places[w.location] | default: w.location }}, {{ w.date_taken | date: "%-d" }} {{ t.months[m] }} {{ w.date_taken | date: "%Y" }}</span>
         </span>
       </a>
     </li>

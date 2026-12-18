@@ -26,11 +26,12 @@ Then write a real security policy for photograph pages, starting from the list o
 
 The full Manifold panel repeats the photograph and its facts. Smaller widgets exist (`m-listing-price`, `m-listing-bid-form`). Try them beside the photograph, in place of the full panel.
 
-## Step 4. Connect the gallery and the shop
+## Step 4. Connect the gallery and the shop (prepared)
 
-- In awalkaday-art, fill `_data/photos.yml` for the three photographs, with a link to their shop page.
-- Add French and Dutch versions of the home page and the buying steps.
-- Show a few collected photographs, with the collector's agreement.
+- [x] Each photograph page links to the same photograph on awalkaday.art
+- [x] Home page and buying steps in English, French and Dutch
+- [x] On awalkaday.art, the viewer links to the shop: branch `feature/shop-links` of awalkaday-art
+- [ ] Collected photographs. For each one, with the collector's agreement: photograph number, sale date, and the name or address to show. Add a file in `_works/` with `status: sold`.
 
 ## Settings to check in your accounts
 
