@@ -32,7 +32,7 @@ Then open <http://localhost:4000>.
 | `_config.yml` | contract address, Manifold versions and IDs |
 | `_layouts/`, `_includes/` | page templates |
 | `assets/css/shop.css` | all styles |
-| `docs/AUDIT.md`, `docs/ROADMAP.md` | findings and next steps |
+| `docs/ROADMAP.md` | next steps and maintenance |
 
 ## Licences
 
