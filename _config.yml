@@ -1,0 +1,34 @@
+# collect.awalkaday.art — published by GitHub Pages (Jekyll, no plugin needed)
+title: "Shop • awalkaday.art Photo Collection"
+description: "The place to collect onchain works of art from the awalkaday.art Photography Collection"
+url: "https://collect.awalkaday.art"
+baseurl: ""
+
+author: "Chris-Armel Iradukunda (daqhris)"
+contact_url: "https://daqhris.com/contact/"
+repository_url: "https://github.com/awalkaday/collect-awalkaday-art"
+
+# Ethereum
+collection_size: 263
+contract: "0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1"
+
+# Manifold widgets (the only third-party code, loaded on photograph pages only).
+# Upgrade notes: docs/ROADMAP.md, step 2.
+manifold:
+  connect_version: "2.2.4"
+  identity_version: "2.1.0"
+  marketplace_version: "3.4.2"
+  connect_client_id: "7e3035788eb343341cf71b9ea1772c6769dc795303db62e43bfc617626c6d892"
+  fallback_provider: "wss://mainnet.infura.io/ws/v3/f2d84def4dd24098b09cc6c9db5fd0ee"
+
+# One file per photograph on sale in _works/ -> https://collect.awalkaday.art/<file name>/
+collections:
+  works:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope: { path: "", type: works }
+    values: { layout: work }
+
+exclude: [docs, README.md, SECURITY.md, LICENSE, replit.nix]

@@ -1,0 +1,29 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Photograph",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.alt | jsonify }},
+    "image": {{ '/assets/photos/' | append: page.slug | append: '-1024.jpg' | absolute_url | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "dateCreated": "{{ page.date_taken | date: '%Y-%m-%d' }}",
+    "contentLocation": { "@type": "Place", "name": {{ page.location | jsonify }} },
+    "creator": { "@type": "Person", "name": "Chris-Armel Iradukunda", "alternateName": "daqhris", "url": "https://daqhris.com" },
+    "isPartOf": { "@type": "Collection", "name": "awalkaday.art", "url": "https://awalkaday.art" },
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  }
+  </script>
+  {%- if page.status == "for-sale" %}
+  {%- assign m = site.manifold %}
+  <!-- Manifold widgets: https://docs.manifold.xyz/manifold-for-developers/resources/widgets -->
+  <link rel="stylesheet" href="https://connect.manifoldxyz.dev/{{ m.connect_version }}/connect.css">
+  <link rel="stylesheet" href="https://connect.manifoldxyz.dev/{{ m.connect_version }}/connect.manifold-light.css">
+  <link rel="stylesheet" href="https://identity.manifoldxyz.dev/{{ m.identity_version }}/walletIdentity.css">
+  <link rel="stylesheet" href="https://identity.manifoldxyz.dev/{{ m.identity_version }}/walletIdentity.manifold-light.css">
+  <link rel="stylesheet" href="https://marketplace.manifoldxyz.dev/{{ m.marketplace_version }}/marketplace.css">
+  <link rel="stylesheet" href="https://marketplace.manifoldxyz.dev/{{ m.marketplace_version }}/marketplace.manifold-light.css">
+  <!-- Same loading order as the previous single-page shop: connect first, the others deferred. -->
+  <script src="https://connect.manifoldxyz.dev/{{ m.connect_version }}/connect.umd.min.js"></script>
+  <script defer src="https://identity.manifoldxyz.dev/{{ m.identity_version }}/walletIdentity.umd.min.js"></script>
+  <script defer src="https://marketplace.manifoldxyz.dev/{{ m.marketplace_version }}/marketplace.umd.min.js"></script>
+  {%- endif %}

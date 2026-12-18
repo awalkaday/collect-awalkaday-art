@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{%- assign photo = '/assets/photos/' | append: page.slug -%}
+<article class="work">
+  <div class="work-photo">
+    <img src="{{ photo | append: '-1024.jpg' | relative_url }}"
+         srcset="{{ photo | append: '-512.jpg' | relative_url }} 512w, {{ photo | append: '-1024.jpg' | relative_url }} 1024w"
+         sizes="(max-width: 860px) 100vw, 58vw" width="1024" height="1024" fetchpriority="high"
+         alt="{{ page.alt | escape }}">
+  </div>
+
+  <div class="work-info">
+    <h1>{{ page.title }}</h1>
+    <p class="work-place">{{ page.location }}<br>{{ page.date_taken | date: "%-d %B %Y" }}</p>
+
+    {%- if page.status == "sold" %}
+    <p class="price">Collected</p>
+    {%- else %}
+    <p class="price">{{ page.price }}</p>
+    <p class="actions"><a class="button" href="#buy">Buy with a wallet</a></p>
+    {%- endif %}
+
+    <dl class="facts">
+      <div><dt>Edition</dt><dd>1 of 1</dd></div>
+      <div><dt>Season</dt><dd>{{ page.season }}, week {{ page.week }}</dd></div>
+      <div><dt>Token</dt><dd><a href="https://etherscan.io/nft/{{ site.contract }}/{{ page.token_id }}">No. {{ page.token_id }} on Etherscan</a></dd></div>
+      <div><dt>Network</dt><dd>Ethereum</dd></div>
+    </dl>
+    <p class="quiet">No wallet, or a question before buying? <a href="{{ site.contact_url }}">Contact the artist</a></p>
+  </div>
+</article>
+
+{%- if page.status == "for-sale" %}
+<section class="buy" id="buy" aria-labelledby="buy-title">
+  <h2 id="buy-title">Buy {{ page.title }}</h2>
+  <p>Connect your wallet, then confirm the purchase in the panel below. The panel shows the current price.</p>
+  <p class="on-phone">On a phone, open this page inside your wallet app.<br><a class="button button-light" href="https://link.metamask.io/dapp/{{ page.url | absolute_url | remove: 'https://' | remove: 'http://' }}">Open in MetaMask</a></p>
+  <noscript><p>The purchase panel needs JavaScript.</p></noscript>
+
+  <div id="connect" data-widget="m-connect" data-grant-type="signature"
+    data-client-id="{{ site.manifold.connect_client_id }}"
+    data-app-name="The awalkaday.art Collector Shop" data-network="1"></div>
+
+  <div class="listing">
+    <div id="marketplace" data-widget="m-layout-complete-listing" data-grant-type="signature"
+      data-client-id="{{ page.client_id }}"
+      data-app-name="Artwork For Sale: {{ page.title }}" data-network="1" data-id="{{ page.listing_id }}" data-version="2"
+      data-fallback-provider="{{ site.manifold.fallback_provider }}"></div>
+  </div>
+  <p class="quiet">Panel still empty after a minute? A content blocker may be stopping Manifold. Try another browser, or <a href="{{ site.contact_url }}">contact the artist</a>.</p>
+</section>
+{%- endif %}
+
+<nav class="others" aria-labelledby="others-title">
+  <h2 id="others-title">Also in the shop</h2>
+  <ul class="works">
+    {%- assign works = site.works | sort: "order" -%}
+    {%- for work in works -%}
+      {%- unless work.url == page.url %}{% include card.html work=work lazy=true %}{% endunless -%}
+    {%- endfor %}
+  </ul>
+</nav>
