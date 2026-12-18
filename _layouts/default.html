@@ -1,0 +1,61 @@
+{%- assign is_work = false -%}
+{%- if page.collection == "works" -%}{%- assign is_work = true -%}{%- endif -%}
+{%- capture page_title -%}{% if page.title %}{{ page.title }} • Shop • awalkaday.art{% else %}{{ site.title }}{% endif %}{%- endcapture -%}
+{%- capture page_desc -%}{% if is_work %}{{ page.title }}, {{ page.location }}, {{ page.date_taken | date: "%-d %B %Y" }}. A photograph by Chris-Armel Iradukunda (daqhris), minted on the Ethereum blockchain.{% else %}{{ site.description }}{% endif %}{%- endcapture -%}
+{%- capture page_image -%}{% if is_work %}/assets/photos/{{ page.slug }}-1024.jpg{% else %}/assets/icons/awalkaday-logo-2x1.png{% endif %}{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="en"{% if is_work %} class="manifold-scheme-light"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- unless is_work %}
+  <!-- These pages run no script at all. Photograph pages cannot use this policy yet: see docs/ROADMAP.md. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'">
+  {%- endunless %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
+  <meta name="author" content="{{ site.author }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#ffffff">
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="awalkaday.art">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ page_image | absolute_url }}">
+  {%- if is_work %}
+  <meta property="og:image:alt" content="{{ page.alt | escape }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@awalkadayart">
+
+  <link rel="icon" href="{{ '/assets/icons/awalkaday-logo-1x1.ico' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/icons/awalkaday-logo-1x1.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/SourceSans3-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/shop.css' | relative_url }}">
+  {%- if is_work %}
+  {% include work-head.html %}
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+{{ content }}
+  </main>
+  {% include footer.html %}
+  <nav class="bar" aria-label="awalkaday.art">
+    <a class="bar-name" href="{{ '/' | relative_url }}"><strong>awalkaday.art</strong> Shop</a>
+    <span class="bar-links">
+      <a href="https://awalkaday.art">Gallery</a>
+      <a href="https://printlab.awalkaday.art">Book</a>
+    </span>
+  </nav>
+</body>
+</html>

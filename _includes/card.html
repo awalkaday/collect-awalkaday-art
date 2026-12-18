@@ -1,0 +1,14 @@
+{%- assign w = include.work -%}
+{%- assign src = '/assets/photos/' | append: w.slug %}
+    <li>
+      <a class="card" href="{{ w.url | relative_url }}">
+        <img src="{{ src | append: '-512.jpg' | relative_url }}"
+             srcset="{{ src | append: '-512.jpg' | relative_url }} 512w, {{ src | append: '-1024.jpg' | relative_url }} 1024w"
+             sizes="(max-width: 700px) 100vw, 33vw" width="512" height="512"{% if include.lazy %} loading="lazy"{% endif %} alt="{{ w.alt | escape }}">
+        <span class="card-text">
+          <span class="card-title">{{ w.title }}</span>
+          <span class="card-price">{% if w.status == "sold" %}Collected{% else %}{{ w.price }}{% endif %}</span>
+          <span class="card-place">{{ w.location }}, {{ w.date_taken | date: "%-d %B %Y" }}</span>
+        </span>
+      </a>
+    </li>
