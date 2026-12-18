@@ -35,7 +35,6 @@ Replacing the full Manifold panel with its small widgets was judged too risky fo
 
 ## Settings to check in your accounts
 
-- **Infura:** the key is visible in the page, which is normal for a browser key. Restrict it to `collect.awalkaday.art` if it is not already.
 - **Creator name:** the Manifold panel shows `0xb5e...c82` instead of `daqhris.eth`. Setting the ENS primary name of that address may fix it.
 - **Collection size:** the shop says 263 photographs; `images/fulls` in awalkaday-art holds 261 files.
 
