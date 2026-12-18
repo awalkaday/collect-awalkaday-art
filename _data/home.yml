@@ -1,0 +1,69 @@
+# Words of the home page in each language. Keep the same keys in all three.
+# SIZE is replaced by collection_size from _config.yml.
+en:
+  name: English
+  url: /
+  photos: "Photos — Ethereum"
+  title: "Shop • awalkaday.art Photo Collection"
+  description: "The place to collect onchain works of art from the awalkaday.art Photography Collection"
+  heading: "Shop"
+  intro_1: "This <strong>collector's store</strong> operates not with metallic coins, nor with paper bills, but with <strong>Ether cryptocurrency</strong>. No physical prints are on sale here, only"
+  token: "WALK token"
+  tokens: "WALK tokens"
+  intro_2: "among SIZE digital photographs."
+  how: "How to collect a photograph"
+  step_1: "<strong>Choose it.</strong> Each photograph is a single token, 1 of 1, on the"
+  contract: "awalkaday.art contract"
+  step_2: "<strong>Connect a wallet.</strong> It must hold enough Ether for the price and the network fee. On a computer, use a wallet extension in your browser. On a phone, open the photograph's page inside your wallet app."
+  step_3: "<strong>Confirm.</strong> The token moves to your address. The transaction is public and cannot be undone."
+  question: "No wallet, or a question?"
+  contact: "Contact the artist"
+  sold: "Collected"
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  places: {}
+fr:
+  name: Français
+  url: /fr/
+  photos: "Photos — Ethereum"
+  title: "Boutique • Collection de photos awalkaday.art"
+  description: "Le lieu où collectionner les œuvres onchain de la collection de photographies awalkaday.art"
+  heading: "Boutique"
+  intro_1: "Cette <strong>boutique pour collectionneurs</strong> ne fonctionne ni avec des pièces de métal, ni avec des billets de papier, mais avec la <strong>cryptomonnaie Ether</strong>. Aucun tirage physique n'est en vente ici, seulement"
+  token: "jeton WALK"
+  tokens: "jetons WALK"
+  intro_2: "parmi SIZE photographies numériques."
+  how: "Comment collectionner une photographie"
+  step_1: "<strong>Choisissez-la.</strong> Chaque photographie est un jeton unique, 1 sur 1, sur le"
+  contract: "contrat awalkaday.art"
+  step_2: "<strong>Connectez un portefeuille.</strong> Il doit contenir assez d'Ether pour le prix et les frais de réseau. Sur ordinateur, utilisez une extension de portefeuille dans votre navigateur. Sur téléphone, ouvrez la page de la photographie dans votre application de portefeuille."
+  step_3: "<strong>Confirmez.</strong> Le jeton est transféré à votre adresse. La transaction est publique et ne peut pas être annulée."
+  question: "Pas de portefeuille, ou une question ?"
+  contact: "Contactez l'artiste"
+  sold: "Collectionnée"
+  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  places:
+    "Brussels, Belgium": "Bruxelles, Belgique"
+    "Namur, Belgium": "Namur, Belgique"
+nl:
+  name: Nederlands
+  url: /nl/
+  photos: "Foto's — Ethereum"
+  title: "Winkel • Fotocollectie awalkaday.art"
+  description: "De plek om onchain kunstwerken uit de fotocollectie awalkaday.art te verzamelen"
+  heading: "Winkel"
+  intro_1: "Deze <strong>winkel voor verzamelaars</strong> werkt niet met metalen munten of papieren biljetten, maar met de <strong>cryptomunt Ether</strong>. Er zijn hier geen fysieke afdrukken te koop, alleen"
+  token: "WALK-token"
+  tokens: "WALK-tokens"
+  intro_2: "uit SIZE digitale foto's."
+  how: "Een foto verzamelen"
+  step_1: "<strong>Kies een foto.</strong> Elke foto is één uniek token, 1 van 1, op het"
+  contract: "contract van awalkaday.art"
+  step_2: "<strong>Verbind een wallet.</strong> Er moet genoeg Ether in staan voor de prijs en de netwerkkosten. Gebruik op een computer een wallet-extensie in je browser. Open op een telefoon de pagina van de foto in je wallet-app."
+  step_3: "<strong>Bevestig.</strong> Het token gaat naar jouw adres. De transactie is openbaar en kan niet ongedaan worden gemaakt."
+  question: "Geen wallet, of een vraag?"
+  contact: "Neem contact op met de kunstenaar"
+  sold: "Verzameld"
+  months: [januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december]
+  places:
+    "Brussels, Belgium": "Brussel, België"
+    "Namur, Belgium": "Namen, België"

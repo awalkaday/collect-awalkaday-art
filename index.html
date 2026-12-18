@@ -1,24 +1,4 @@
 ---
-layout: default
+layout: home
+lang: en
 ---
-{%- assign works = site.works | sort: "order" -%}
-{%- assign available = works | where: "status", "for-sale" -%}
-<header class="intro">
-  <h1>Shop | awalkaday.art</h1>
-  <p class="sub">Photos — Ethereum</p>
-  <p>This <strong>collector's store</strong> operates not with metallic coins, nor with paper bills, but with <strong>Ether cryptocurrency</strong>. No physical prints are on sale here, only {{ available.size }} <strong>WALK token{% if available.size != 1 %}s{% endif %}</strong> among {{ site.collection_size }} digital photographs.</p>
-</header>
-
-<ul class="works">
-  {%- for work in works %}{% include card.html work=work %}{% endfor %}
-</ul>
-
-<section class="how" id="how" aria-labelledby="how-title">
-  <h2 id="how-title">How to collect a photograph</h2>
-  <ol>
-    <li><strong>Choose it.</strong> Each photograph is a single token, 1 of 1, on the <a href="https://etherscan.io/address/{{ site.contract }}">awalkaday.art contract</a>.</li>
-    <li><strong>Connect a wallet.</strong> It must hold enough Ether for the price and the network fee. On a computer, use a wallet extension in your browser. On a phone, open the photograph's page inside your wallet app.</li>
-    <li><strong>Confirm.</strong> The token moves to your address. The transaction is public and cannot be undone.</li>
-  </ol>
-  <p>No wallet, or a question? <a href="{{ site.contact_url }}">Contact the artist</a>.</p>
-</section>

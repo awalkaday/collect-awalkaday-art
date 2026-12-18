@@ -26,6 +26,9 @@ layout: default
       <div><dt>Season</dt><dd>{{ page.season }}, week {{ page.week }}</dd></div>
       <div><dt>Token</dt><dd><a href="https://etherscan.io/nft/{{ site.contract }}/{{ page.token_id }}">No. {{ page.token_id }} on Etherscan</a></dd></div>
       <div><dt>Network</dt><dd>Ethereum</dd></div>
+      {%- if page.gallery_id %}
+      <div><dt>Gallery</dt><dd><a href="https://awalkaday.art/#photo-{{ page.gallery_id }}">See it in the collection</a></dd></div>
+      {%- endif %}
     </dl>
     <p class="quiet">No wallet, or a question before buying? <a href="{{ site.contact_url }}">Contact the artist</a></p>
   </div>

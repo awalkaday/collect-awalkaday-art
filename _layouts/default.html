@@ -1,10 +1,12 @@
 {%- assign is_work = false -%}
 {%- if page.collection == "works" -%}{%- assign is_work = true -%}{%- endif -%}
-{%- capture page_title -%}{% if page.title %}{{ page.title }} • Shop • awalkaday.art{% else %}{{ site.title }}{% endif %}{%- endcapture -%}
-{%- capture page_desc -%}{% if is_work %}{{ page.title }}, {{ page.location }}, {{ page.date_taken | date: "%-d %B %Y" }}. A photograph by Chris-Armel Iradukunda (daqhris), minted on the Ethereum blockchain.{% else %}{{ site.description }}{% endif %}{%- endcapture -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign home = site.data.home[lang] -%}
+{%- capture page_title -%}{% if page.title %}{{ page.title }} • Shop • awalkaday.art{% else %}{{ home.title }}{% endif %}{%- endcapture -%}
+{%- capture page_desc -%}{% if is_work %}{{ page.title }}, {{ page.location }}, {{ page.date_taken | date: "%-d %B %Y" }}. A photograph by Chris-Armel Iradukunda (daqhris), minted on the Ethereum blockchain.{% else %}{{ home.description }}{% endif %}{%- endcapture -%}
 {%- capture page_image -%}{% if is_work %}/assets/photos/{{ page.slug }}-1024.jpg{% else %}/assets/icons/awalkaday-logo-2x1.png{% endif %}{%- endcapture -%}
 <!DOCTYPE html>
-<html lang="en"{% if is_work %} class="manifold-scheme-light"{% endif %}>
+<html lang="{{ lang }}"{% if is_work %} class="manifold-scheme-light"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,10 +24,14 @@
   {%- else %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {%- endif %}
+  {%- if page.layout == "home" %}{% for l in site.data.home %}
+  <link rel="alternate" hreflang="{{ l[0] }}" href="{{ l[1].url | absolute_url }}">{% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {%- endif %}
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="awalkaday.art">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{% case lang %}{% when 'fr' %}fr_BE{% when 'nl' %}nl_BE{% else %}en_US{% endcase %}">
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ page_desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">

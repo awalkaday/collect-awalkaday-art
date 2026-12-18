@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign t = site.data.home[page.lang] -%}
+{%- assign works = site.works | sort: "order" -%}
+{%- assign available = works | where: "status", "for-sale" -%}
+<header class="intro">
+  <p class="languages">
+    {%- for l in site.data.home %}{% if l[0] == page.lang %}
+    <span aria-current="true">{{ l[1].name }}</span>{% else %}
+    <a href="{{ l[1].url | relative_url }}" lang="{{ l[0] }}" hreflang="{{ l[0] }}">{{ l[1].name }}</a>{% endif %}{% endfor %}
+  </p>
+  <h1>{{ t.heading }} | awalkaday.art</h1>
+  <p class="sub">{{ t.photos }}</p>
+  <p>{{ t.intro_1 }} {{ available.size }} <strong>{% if available.size == 1 %}{{ t.token }}{% else %}{{ t.tokens }}{% endif %}</strong> {{ t.intro_2 | replace: "SIZE", site.collection_size }}</p>
+</header>
+
+<ul class="works">
+  {%- for work in works %}{% include card.html work=work lang=page.lang %}{% endfor %}
+</ul>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">{{ t.how }}</h2>
+  <ol>
+    <li>{{ t.step_1 }} <a href="https://etherscan.io/address/{{ site.contract }}">{{ t.contract }}</a>.</li>
+    <li>{{ t.step_2 }}</li>
+    <li>{{ t.step_3 }}</li>
+  </ol>
+  <p>{{ t.question }} <a href="{{ site.contact_url }}">{{ t.contact }}</a>.</p>
+</section>
