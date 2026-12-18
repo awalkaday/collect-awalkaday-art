@@ -1,16 +1,11 @@
 # Roadmap
 
-## Step 1. Pages of its own for every photograph (this branch)
+## Step 1. A page for every photograph (done, 18 December 2026)
 
-Static home page, one page per photograph, the visual identity of awalkaday.art. The Manifold widget versions and IDs are the ones already in production.
+Merged in #1. The purchase panel was checked on the live site without a wallet: right title and price. Still to confirm by hand:
 
-After merging, check on the live site:
-
-- [ ] each photograph page shows the purchase panel with the right title and price
 - [ ] the connect button works with a wallet extension on a computer
 - [ ] "Open in MetaMask" opens the right page on a phone
-
-To go back: revert the merge commit.
 
 ## Step 2. Let any phone wallet connect
 
@@ -37,12 +32,11 @@ The full Manifold panel repeats the photograph and its facts. Smaller widgets ex
 - Add French and Dutch versions of the home page and the buying steps.
 - Show a few collected photographs, with the collector's agreement.
 
-## Step 5. Open the door to people without a wallet
+## Settings to check in your accounts
 
-- Signed prints, or a print offered with the token.
-- Payment by card or bank transfer by request, with the token sent afterwards.
-
-Both change the sentence "No physical prints are on sale here" and bring consumer and tax obligations in Belgium. Take advice first.
+- **Infura:** the key is visible in the page, which is normal for a browser key. Restrict it to `collect.awalkaday.art` if it is not already.
+- **Creator name:** the Manifold panel shows `0xb5e...c82` instead of `daqhris.eth`. Setting the ENS primary name of that address may fix it.
+- **Collection size:** the shop says 263 photographs; `images/fulls` in awalkaday-art holds 261 files.
 
 ## Maintenance
 
